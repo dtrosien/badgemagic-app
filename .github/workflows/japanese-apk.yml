@@ -32,7 +32,7 @@ jobs:
         env:
           BADGE_MAGIC_JAPANESE_BUILD: 'true'
         run: |
-          flutter build apk --release --no-pub --build-number "${GITHUB_RUN_NUMBER}"
+          flutter build apk --release --build-number "${GITHUB_RUN_NUMBER}"
           cp build/app/outputs/flutter-apk/app-release.apk badge-magic-japanese.apk
       - uses: actions/upload-artifact@v7
         with:
