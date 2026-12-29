@@ -1,0 +1,59 @@
+name: Japanese Android APK
+
+on:
+  push:
+    branches: [japanese-symbols]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'dtrosien/badgemagic-app'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: flutter test --no-pub test/converters_test.dart
+      - name: Build standalone APK
+        env:
+          BADGE_MAGIC_JAPANESE_BUILD: 'true'
+        run: |
+          flutter build apk --release --no-pub --build-number "${GITHUB_RUN_NUMBER}"
+          cp build/app/outputs/flutter-apk/app-release.apk badge-magic-japanese.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Japanese Android APK
+          path: badge-magic-japanese.apk
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Japanese Android APK
+      - name: Publish APK for download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "japanese-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" badge-magic-japanese.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Badge Magic Japanese build ${GITHUB_RUN_NUMBER}" \
+            --notes "Test build with Japanese text support. Installs alongside Badge Magic. Each run uses a temporary signing key, so export your badges before uninstalling a previous test build."
