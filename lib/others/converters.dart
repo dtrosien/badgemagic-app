@@ -6,6 +6,7 @@ import 'package:badgemagic/others/clipart_image_processor.dart';
 import 'package:badgemagic/others/data_to_bytearray_converter.dart';
 import 'package:badgemagic/others/file_helper.dart';
 import 'package:badgemagic/others/image_utils.dart';
+import 'package:badgemagic/others/japanese_glyphs.dart';
 import 'package:badgemagic/providers/font_provider.dart';
 import 'package:badgemagic/providers/inline_image_provider.dart';
 import 'package:material_ui/material_ui.dart';
@@ -87,6 +88,12 @@ class Converters {
     int rows = 11,
     required bool hasDescender, // for characters like j, g, p, q, y
   }) async {
+    // Custom fonts may lack Japanese glyphs or clip them at badge height.
+    final glyph = japaneseGlyphs[message];
+    if (rows == 11 && glyph != null) {
+      return {'matrix': _charCodeToBoolMatrix(glyph)};
+    }
+
     final fontKey = getFontKey(
       textStyle.fontFamily ?? 'default',
       textStyle.fontSize ?? 14.0,

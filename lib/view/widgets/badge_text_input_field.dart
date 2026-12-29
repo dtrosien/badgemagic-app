@@ -158,8 +158,9 @@ class BadgeTextInputField extends StatelessWidget {
 
   static int _getCharWidth(String char) => _charLedWidths[char] ?? 8;
 
-  static final RegExp _emojiRegex = RegExp(
-    r'(\u00a9|\u00ae|[\u2000-\u3300]|\ud83c[\udc00-\udfff]|\ud83d[\udc00-\udfff]|\ud83e[\udc00-\udfff]|[\uFE00-\uFE0F])',
+  // Keep Japanese punctuation, hiragana and katakana (U+3000–U+30FF).
+  static final RegExp unsupportedEmojiPattern = RegExp(
+    r'(\u00a9|\u00ae|[\u2000-\u2fff\u3100-\u3300]|\ud83c[\udc00-\udfff]|\ud83d[\udc00-\udfff]|\ud83e[\udc00-\udfff]|[\uFE00-\uFE0F])',
   );
 
   @override
@@ -179,8 +180,9 @@ class BadgeTextInputField extends StatelessWidget {
           smartDashesType: SmartDashesType.disabled,
           inputFormatters: [
             TextInputFormatter.withFunction((oldValue, newValue) {
-              if (_emojiRegex.hasMatch(newValue.text)) {
-                final strippedText = newValue.text.replaceAll(_emojiRegex, ' ');
+              if (unsupportedEmojiPattern.hasMatch(newValue.text)) {
+                final strippedText =
+                    newValue.text.replaceAll(unsupportedEmojiPattern, ' ');
                 ToastUtils().showToast(l10n.notSupportedEmojis);
                 final newSelectionOffset = math.min(
                   newValue.selection.baseOffset,

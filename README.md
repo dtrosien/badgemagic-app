@@ -63,6 +63,7 @@ The project is based on the work of [Nilhcem](https://github.com/Nilhcem) and ha
 
 ### Creating Badges
 1. **Text Creation**: Enter your message in the text field and choose from 22 different animations
+   - Type or paste Japanese text such as `こんにちは、世界！` or `バッジ`. Hiragana, katakana, Japanese punctuation and over 6,000 kanji use built-in [Misaki Gothic](https://littlelimit.net/misaki.htm) pixels with any font selection. Unsupported kanji are skipped in the default font.
 2. **Speed Control**: Use the radial dial to set animation speed (8 levels from slow to very fast)
 3. **Effects**: Apply visual effects like flash, invert, or marquee
 4. **Preview**: See your badge in real-time on the virtual LED display

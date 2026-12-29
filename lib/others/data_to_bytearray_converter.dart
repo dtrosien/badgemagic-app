@@ -1,12 +1,14 @@
 import 'package:badgemagic/models/data.dart';
 import 'package:badgemagic/others/byte_array_utils.dart';
+import 'package:badgemagic/others/japanese_glyphs.dart';
 
 class DataToByteArrayConverter {
   var maxMessages = 8;
   var packetStart = "77616E670000";
   var packetByteSize = 16;
 
-  final Map<String, String> charCodes = {
+  final Map<String, String> charCodes = const {
+    ...japaneseGlyphs,
     '0': "007CC6CEDEF6E6C6C67C00",
     '1': "0018387818181818187E00",
     '2': "007CC6060C183060C6FE00",
